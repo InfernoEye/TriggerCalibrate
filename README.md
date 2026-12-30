@@ -56,12 +56,19 @@ pnpm install
 pnpm build
 ```
 
-Then package it:
+Then package it (If on linux):
 
 ```bash
 mkdir -p "out/Trigger Calibrate"
 cp -r dist main.py plugin.json package.json README.md LICENSE "out/Trigger Calibrate/"
 cd out && rm -f ../trigger-calibrate.zip && zip -r ../trigger-calibrate.zip "Trigger Calibrate"
+```
+
+Then package it (If on windows):
+```ps
+New-Item -ItemType Directory -Force "out\Trigger Calibrate" | Out-Null
+Copy-Item -Recurse -Force dist, main.py, plugin.json, package.json, README.md, LICENSE "out\Trigger Calibrate"
+tar -a -c -f trigger-calibrate.zip -C out "Trigger Calibrate"
 ```
 
 The installable file is `trigger-calibrate.zip` in the project folder.
