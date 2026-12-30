@@ -50,8 +50,8 @@ The plugin runs as **root**, which it needs to read and change input devices and
 You need Git, Node.js, pnpm 9 and `zip`.
 
 ```bash
-git clone https://github.com/InfernoEye/trigger-calibrate.git
-cd trigger-calibrate
+git clone https://github.com/InfernoEye/TriggerCalibrate.git
+cd TriggerCalibrate
 pnpm install
 pnpm build
 ```
