@@ -178,13 +178,25 @@ class Plugin:
         return report(reason)
 
     async def _keep_applied(self):
+        restarts = 0
         while True:
             try:
                 data = load()
+                changed = present = False
                 for a in scan():
                     want = data.get(a["key"], {}).get("range")
-                    if want and want != [a["min"], a["max"]]:
-                        set_range(a["path"], a["axis"], *want)
+                    if want:
+                        present = True
+                        if want != [a["min"], a["max"]]:
+                            set_range(a["path"], a["axis"], *want)
+                            changed = True
+                # InputPlumber only reads ranges when it opens a device
+                if changed and restarts < 3:
+                    restarts += 1
+                    result = await Plugin.reload_input(self)
+                    decky.logger.info(f"reapplied calibration: {result['msg']}")
+                elif present and not changed:
+                    restarts = 0
             except Exception as e:
                 decky.logger.warning(f"reapply failed: {e}")
             await asyncio.sleep(5)
